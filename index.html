@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>FourSight AI | Student Success Platform</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">FourSight<span> AI.</span>
+      <small>STUDENT SUCCESS PLATFORM</small>
+    </div>
+
+    <div class="nav-label">MAIN MENU</div>
+
+    <div class="nav-item active" onclick="showPage('dashboard',this)">
+      <i data-lucide="layout-dashboard"></i> Dashboard
+    </div>
+
+    <div class="nav-item" onclick="showPage('skills',this)">
+      <i data-lucide="brain"></i> Skill Analysis
+    </div>
+
+    <div class="nav-item" onclick="showPage('academics',this)">
+      <i data-lucide="graduation-cap"></i> Academics
+    </div>
+
+    <div class="nav-item" onclick="showPage('projects',this)">
+      <i data-lucide="folder-kanban"></i> Projects
+    </div>
+
+    <div class="nav-label">CAREER DEVELOPMENT</div>
+
+    <div class="nav-item" onclick="showPage('interview',this)">
+      <i data-lucide="messages-square"></i> Interview Prep
+    </div>
+
+    <div class="nav-item" onclick="showPage('career',this)">
+      <i data-lucide="target"></i> Career Readiness
+    </div>
+
+    <div class="nav-item" onclick="showPage('recommendations',this)">
+      <i data-lucide="sparkles"></i> AI Recommendations
+    </div>
+
+    <div class="sidebar-bottom">
+      <strong>FourSight AI</strong>
+      <p>Your journey. Your growth. Your future.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div class="header-left">
+        <button class="icon-btn menu-toggle" onclick="toggleMenu()">
+          <i data-lucide="menu"></i>
+        </button>
+
+        <div class="welcome">
+          <h2 id="pageTitle">Welcome back, Aryan! 👋</h2>
+          <p id="pageSubtitle">Here's your student success overview.</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="icon-btn" onclick="alert('You are all caught up!')">
+          <i data-lucide="bell"></i>
+        </button>
+
+        <div class="profile">
+          <div class="avatar">A</div>
+          <span>Aryan Mittal</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="section active" id="dashboard">
+
+      <div class="heading">
+        <div>
+          <h2>Dashboard Overview</h2>
+          <p>Track your growth and academic journey in one place.</p>
+        </div>
+        <button class="btn" onclick="showPage('recommendations')">
+          ✦ Explore AI Insights
+        </button>
+      </div>
+
+      <div class="grid stats">
+        <div class="card stat-card">
+          <div class="stat-top">
+            <p>Overall Readiness</p>
+            <div class="stat-icon"><i data-lucide="target"></i></div>
+          </div>
+          <h2>78%</h2>
+          <span class="trend">↑ 8% improvement</span>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-top">
+            <p>Technical Skills</p>
+            <div class="stat-icon"><i data-lucide="code"></i></div>
+          </div>
+          <h2>82%</h2>
+          <span class="trend">↑ 12% improvement</span>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-top">
+            <p>Academic Score</p>
+            <div class="stat-icon"><i data-lucide="book-open"></i></div>
+          </div>
+          <h2>85%</h2>
+          <span class="trend">↑ 5% improvement</span>
+        </div>
+
+        <div class="card stat-card">
+          <div class="stat-top">
+            <p>Projects Completed</p>
+            <div class="stat-icon"><i data-lucide="folder-check"></i></div>
+          </div>
+          <h2>06</h2>
+          <span class="trend">3 in progress</span>
+        </div>
+      </div>
+
+      <div class="grid middle">
+        <div class="card">
+          <div class="card-title">Performance Analytics</div>
+          <div class="sub">Your progress across recent months</div>
+          <div class="chart-box">
+            <canvas id="performanceChart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Skill Distribution</div>
+          <div class="sub">Your technical competency overview</div>
+          <div class="chart-box">
+            <canvas id="skillChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid bottom-grid">
+        <div class="card">
+          <div class="card-title">Top Skills</div>
+          <div class="sub">Your current skill levels</div>
+
+          <div class="progress-item">
+            <div class="progress-head"><span>JavaScript</span><span>90%</span></div>
+            <div class="bar"><div class="fill" style="width:90%"></div></div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-head"><span>React JS</span><span>85%</span></div>
+            <div class="bar"><div class="fill" style="width:85%"></div></div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-head"><span>Python</span><span>72%</span></div>
+            <div class="bar"><div class="fill" style="width:72%"></div></div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-head"><span>SQL</span><span>80%</span></div>
+            <div class="bar"><div class="fill" style="width:80%"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Recent Activities</div>
+          <div class="sub">Your latest achievements</div>
+
+          <div class="activity">
+            <div class="activity-icon"><i data-lucide="trophy"></i></div>
+            <div><strong>Assessment Completed</strong><p>Java Programming Assessment</p></div>
+            <span class="tag">Done</span>
+          </div>
+
+          <div class="activity">
+            <div class="activity-icon"><i data-lucide="folder-check"></i></div>
+            <div><strong>Project Updated</strong><p>Student Management System</p></div>
+            <span class="tag">Done</span>
+          </div>
+
+          <div class="activity">
+            <div class="activity-icon"><i data-lucide="award"></i></div>
+            <div><strong>New Certification</strong><p>Web Development</p></div>
+            <span class="tag">Done</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ai-box">
+        <div class="ai-icon">✦ AI POWERED INSIGHT</div>
+        <h3>Your growth is moving in the right direction!</h3>
+        <p>Your technical skills show good progress. Focus on improving Python, Data Structures and Algorithms, and communication skills to strengthen your career readiness.</p>
+        <br>
+        <button class="btn" onclick="showPage('recommendations')">
+          View Improvement Plan →
+        </button>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="heading">
+        <div><h2>Technical Skill Analysis</h2>
+        <p>Understand your strengths and areas of improvement.</p></div>
+      </div>
+
+      <div class="grid skills-grid">
+        <div class="card skill-card">
+          <h3>Frontend Development</h3>
+          <div class="percentage">90%</div>
+          <div class="bar"><div class="fill" style="width:90%"></div></div>
+          <p class="sub">HTML, CSS, JavaScript, React</p>
+          <span class="tag">Advanced</span>
+        </div>
+
+        <div class="card skill-card">
+          <h3>Backend Development</h3>
+          <div class="percentage">76%</div>
+          <div class="bar"><div class="fill" style="width:76%"></div></div>
+          <p class="sub">Node.js, Express, APIs</p>
+          <span class="tag">Intermediate</span>
+        </div>
+
+        <div class="card skill-card">
+          <h3>Database Management</h3>
+          <div class="percentage">80%</div>
+          <div class="bar"><div class="fill" style="width:80%"></div></div>
+          <p class="sub">SQL, MongoDB</p>
+          <span class="tag">Intermediate</span>
+        </div>
+
+        <div class="card skill-card">
+          <h3>Programming</h3>
+          <div class="percentage">72%</div>
+          <div class="bar"><div class="fill" style="width:72%"></div></div>
+          <p class="sub">Java, Python, C</p>
+          <span class="tag">Intermediate</span>
+        </div>
+
+        <div class="card skill-card">
+          <h3>Problem Solving</h3>
+          <div class="percentage">65%</div>
+          <div class="bar"><div class="fill" style="width:65%"></div></div>
+          <p class="sub">DSA, Algorithms</p>
+          <span class="tag">Developing</span>
+        </div>
+
+        <div class="card skill-card">
+          <h3>Communication</h3>
+          <div class="percentage">70%</div>
+          <div class="bar"><div class="fill" style="width:70%"></div></div>
+          <p class="sub">Speaking, Presentation</p>
+          <span class="tag">Developing</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMICS -->
+    <section class="section" id="academics">
+      <div class="heading">
+        <div><h2>Academic Performance</h2>
+        <p>Monitor your assessments and academic progress.</p></div>
+      </div>
+
+      <div class="grid stats">
+        <div class="card stat-card"><p>Overall Average</p><h2>85%</h2><span class="trend">Strong performance</span></div>
+        <div class="card stat-card"><p>Assessments</p><h2>24</h2><span class="trend">Completed</span></div>
+        <div class="card stat-card"><p>Subjects</p><h2>06</h2><span class="trend">Active subjects</span></div>
+        <div class="card stat-card"><p>Attendance</p><h2>92%</h2><span class="trend">Good consistency</span></div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="card-title">Subject Performance</div>
+        <div class="sub">Assessment-wise marks overview</div>
+        <div class="chart-box"><canvas id="academicChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="heading">
+        <div><h2>Project Readiness</h2>
+        <p>Track practical experience and project development.</p></div>
+        <button class="btn" onclick="addProject()">+ Add Project</button>
+      </div>
+
+      <div class="grid info-grid" id="projectList">
+        <div class="card info-card">
+          <span class="tag">Completed</span>
+          <h3>Student Management System</h3>
+          <p>Web-based student record and academic management application.</p>
+          <div class="progress-item">
+            <div class="progress-head"><span>Completion</span><span>100%</span></div>
+            <div class="bar"><div class="fill" style="width:100%"></div></div>
+          </div>
+        </div>
+
+        <div class="card info-card">
+          <span class="tag">In Progress</span>
+          <h3>AI Resume Builder</h3>
+          <p>An intelligent resume creation and career assistance platform.</p>
+          <div class="progress-item">
+            <div class="progress-head"><span>Completion</span><span>75%</span></div>
+            <div class="bar"><div class="fill" style="width:75%"></div></div>
+          </div>
+        </div>
+
+        <div class="card info-card">
+          <span class="tag">In Progress</span>
+          <h3>SetLix</h3>
+          <p>A smart expense management and bill splitting application.</p>
+          <div class="progress-item">
+            <div class="progress-head"><span>Completion</span><span>65%</span></div>
+            <div class="bar"><div class="fill" style="width:65%"></div></div>
+          </div>
+        </div>
+
+        <div class="card info-card">
+          <span class="tag">Completed</span>
+          <h3>Portfolio Website</h3>
+          <p>A responsive personal portfolio showcasing projects and skills.</p>
+          <div class="progress-item">
+            <div class="progress-head"><span>Completion</span><span>100%</span></div>
+            <div class="bar"><div class="fill" style="width:100%"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERVIEW -->
+    <section class="section" id="interview">
+      <div class="heading">
+        <div><h2>Interview Preparation</h2>
+        <p>Practice your answers and evaluate your interview readiness.</p></div>
+      </div>
+
+      <div class="grid middle">
+        <div class="card">
+          <div class="card-title">Interview Performance</div>
+          <div class="score-circle"><div><strong>78%</strong><small>Readiness</small></div></div>
+          <p class="sub center">Keep practicing to improve your confidence.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Preparation Areas</div>
+          <div class="progress-item">
+            <div class="progress-head"><span>Technical Knowledge</span><span>85%</span></div>
+            <div class="bar"><div class="fill" style="width:85%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-head"><span>Communication</span><span>70%</span></div>
+            <div class="bar"><div class="fill" style="width:70%"></div></div>
+          </div>
+          <div class="progress-item">
+            <div class="progress-head"><span>HR Preparation</span><span>75%</span></div>
+            <div class="bar"><div class="fill" style="width:75%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card interview-box">
+        <div class="card-title">Practice Interview Question</div>
+        <p class="sub">Tell me about yourself and your technical interests.</p>
+        <textarea id="answer" placeholder="Write your interview answer here..."></textarea>
+        <button class="btn" onclick="evaluateAnswer()">Evaluate My Answer</button>
+        <div id="feedback"></div>
+      </div>
+    </section>
+
+    <!-- CAREER -->
+    <section class="section" id="career">
+      <div class="heading">
+        <div><h2>Career Readiness</h2>
+        <p>Your progress towards professional opportunities.</p></div>
+      </div>
+
+      <div class="card career-summary">
+        <div class="sub">OVERALL CAREER READINESS</div>
+        <div class="score-circle"><div><strong>78%</strong><small>Ready</small></div></div>
+        <h3>You're building a strong foundation!</h3>
+        <p class="sub">Continue improving your technical and professional skills.</p>
+      </div>
+
+      <div class="grid info-grid career-cards">
+        <div class="card info-card"><h3>Technical Skills</h3><p>Strengthen programming, DSA, web development and database concepts.</p></div>
+        <div class="card info-card"><h3>Project Portfolio</h3><p>Build practical applications and showcase your development experience.</p></div>
+        <div class="card info-card"><h3>Interview Confidence</h3><p>Practice technical interviews, HR questions and communication.</p></div>
+        <div class="card info-card"><h3>Professional Growth</h3><p>Develop certifications, teamwork and presentation skills.</p></div>
+      </div>
+    </section>
+
+    <!-- RECOMMENDATIONS -->
+    <section class="section" id="recommendations">
+      <div class="heading">
+        <div><h2>AI Recommendations ✨</h2>
+        <p>Personalized suggestions based on your student profile.</p></div>
+      </div>
+
+      <div class="ai-box">
+        <div class="ai-icon">✦ FOUR SIGHT AI INSIGHTS</div>
+        <h3>Your personalized improvement roadmap</h3>
+        <p>Your strongest areas are frontend development and database management. Focus on the following activities to improve overall readiness.</p>
+      </div>
+
+      <div class="grid info-grid career-cards">
+        <div class="card info-card"><span class="tag">High Priority</span><h3>Improve DSA</h3><p>Practice arrays, strings, searching, sorting and fundamental algorithms regularly.</p></div>
+        <div class="card info-card"><span class="tag">High Priority</span><h3>Learn Python</h3><p>Strengthen Python fundamentals and explore data processing concepts.</p></div>
+        <div class="card info-card"><span class="tag">Medium Priority</span><h3>Communication Skills</h3><p>Practice explaining your projects and presenting technical concepts clearly.</p></div>
+        <div class="card info-card"><span class="tag">Medium Priority</span><h3>Build More Projects</h3><p>Develop practical applications and improve your portfolio documentation.</p></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © 2026 FourSight AI. Empowering Students. Enabling Success.
+    </footer>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
